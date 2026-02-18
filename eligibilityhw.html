@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voting Eligibility Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 8px;
+            width: 80%;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Voting Eligibility Checker</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <br>
+    <button onclick="checkEligibility()">Check</button>
+    <p id="result"></p>
+</div>
+
+<script>
+    function checkEligibility() {
+        let age = document.getElementById("ageInput").value;
+        let result = document.getElementById("result");
+
+        if (age === "") {
+            result.innerHTML = "Please enter your age.";
+            result.style.color = "red";
+        } 
+        else if (age >= 18) {
+            result.innerHTML = "You are eligible to vote! ✅";
+            result.style.color = "green";
+        } 
+        else {
+            result.innerHTML = "You are not eligible to vote yet. ❌";
+            result.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
